@@ -169,7 +169,6 @@ function activate() {
     const app = catalog.apps.find(a => a.id === picker.value);
     if (!app) {
         picker.value = '';
-        title.textContent = 'Select App';
         headerIcon.replaceChildren();
         selectedName.textContent = 'Select App';
         selectedIcon.replaceChildren();
@@ -399,15 +398,18 @@ fetch('./reviews.json')
         return r.json();
     })
     .then(d => {
-        if (Array.isArray(d.apps) && d.apps.length) {
-            catalog = d;
-            states.clear();
-            populate();
+        if (!Array.isArray(d.apps) || !d.apps.length) {
+            throw Error('No apps found in reviews.json');
         }
+        catalog = d;
+        states.clear();
+        populate();
+        subtitle.classList.remove('loading');
     })
-    .catch(() => {
+    .catch(error => {
+        subtitle.classList.remove('loading');
         subtitle.textContent = 'Could not load reviews';
-        notify('Could not load reviews.json');
+        notify(error instanceof Error ? error.message : 'Could not load reviews.json');
     });
 
 function refill() {

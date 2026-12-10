@@ -61,6 +61,19 @@ h1 {
     font-weight: 500;
 }
 
+.appSubtitle.loading::before {
+    content: "";
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 7px;
+    border: 2px solid #dce1e8;
+    border-top-color: #395c94;
+    border-radius: 50%;
+    vertical-align: -2px;
+    animation: spin .75s linear infinite;
+}
+
 button {
     font: inherit;
     cursor: pointer;
@@ -582,6 +595,12 @@ a:focus-visible {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
     }
 }
 
