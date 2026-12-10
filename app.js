@@ -1,16 +1,21 @@
 const generate = document.querySelector('#generate');
 const box = document.querySelector('#reviewBox');
 const review = document.querySelector('#review');
+const reviewLang = document.querySelector('#reviewLang');
+const reviewTopic = document.querySelector('#reviewTopic');
+const reviewProgress = document.querySelector('#reviewProgress');
 const copy = document.querySelector('#copy');
+const copyLabel = copy.querySelector('.copyLabel');
 const toast = document.querySelector('#toast');
 
-const copySVG = copy.innerHTML;
+const copySVG = copy.querySelector('svg').outerHTML;
 const checkSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
 
 let catalog = { apps: [] };
 let data = [];
 let deck = [];
 let current = null;
+let activeLang = 'all';
 let toastTimer;
 let iconTimer;
 
@@ -74,9 +79,13 @@ const appMeta = {
 };
 
 const picker = { value: '' };
+const headerIcon = document.querySelector('#headerIcon');
 const title = document.querySelector('#appTitle');
+const subtitle = document.querySelector('#appSubtitle');
 const trigger = document.querySelector('#appTrigger');
 const menu = document.querySelector('#appMenu');
+const appSearch = document.querySelector('#appSearch');
+const appOptions = document.querySelector('#appOptions');
 const pickerRoot = document.querySelector('#appPicker');
 const selectedName = document.querySelector('#selectedName');
 const selectedIcon = document.querySelector('#selectedIcon');
@@ -85,6 +94,7 @@ const playStoreLink = document.querySelector('#playStoreLink');
 const bottomActions = document.querySelector('#bottomActions');
 const downloadLink = document.querySelector('#downloadLink');
 const directReview = document.querySelector('#directReview');
+const langButtons = [...document.querySelectorAll('#langFilter .segBtn')];
 const states = new Map();
 
 function details(app) {
@@ -112,17 +122,66 @@ function iconFor(app) {
     return span;
 }
 
+function stateKey(appId) {
+    return `${appId}::${activeLang}`;
+}
+
+function filteredReviews(app) {
+    if (activeLang === 'all') return app.reviews;
+    return app.reviews.filter(r => r.language === activeLang);
+}
+
+function renderCurrentReview(animate = true) {
+    if (!current) {
+        box.hidden = true;
+        review.textContent = '';
+        return;
+    }
+
+    review.textContent = current.review;
+    reviewLang.textContent = current.language || 'English';
+    reviewTopic.textContent = current.topic || '';
+
+    const used = data.length - deck.length;
+    reviewProgress.textContent = `Review ${used} of ${data.length}`;
+
+    box.hidden = false;
+    if (animate) {
+        box.classList.remove('reveal');
+        void box.offsetWidth;
+        box.classList.add('reveal');
+    }
+    resetIcon();
+}
+
+function showNextReview(animate = true) {
+    if (!data.length) {
+        current = null;
+        renderCurrentReview(false);
+        return;
+    }
+    if (!deck.length) refill();
+    current = deck.pop();
+    states.set(stateKey(picker.value), { deck, current });
+    renderCurrentReview(animate);
+}
+
 function activate() {
     if (!catalog.apps.length) return;
     const app = catalog.apps.find(a => a.id === picker.value) || catalog.apps[0];
     picker.value = app.id;
-    title.textContent = details(app).label;
-    selectedName.textContent = details(app).label;
-    selectedIcon.replaceChildren(iconFor(app));
-    trigger.setAttribute('aria-label', 'Select app: ' + details(app).label);
 
-    for (const opt of menu.children) {
-        opt.setAttribute('aria-selected', String(opt.dataset.id === app.id));
+    const info = details(app);
+    title.textContent = info.label;
+    headerIcon.replaceChildren(iconFor(app));
+    selectedName.textContent = info.label;
+    selectedIcon.replaceChildren(iconFor(app));
+    trigger.setAttribute('aria-label', 'Select app: ' + info.label);
+
+    for (const opt of appOptions.children) {
+        if (opt.dataset.id) {
+            opt.setAttribute('aria-selected', String(opt.dataset.id === app.id));
+        }
     }
 
     const storeUrl = app.play_store_url || '';
@@ -143,16 +202,22 @@ function activate() {
         bottomActions.hidden = true;
     }
 
-    data = app.reviews;
-    if (!states.has(app.id)) {
-        states.set(app.id, { deck: [], current: null });
+    data = filteredReviews(app);
+    subtitle.textContent = `${data.length} ${activeLang === 'all' ? '' : activeLang + ' '}reviews ready · ${catalog.apps.length} apps`;
+
+    const key = stateKey(app.id);
+    if (!states.has(key)) {
+        states.set(key, { deck: [], current: null });
     }
-    const state = states.get(app.id);
+    const state = states.get(key);
     deck = state.deck;
     current = state.current;
-    box.hidden = true;
-    review.textContent = '';
-    resetIcon();
+
+    if (!current && data.length) {
+        showNextReview(false);
+    } else {
+        renderCurrentReview(false);
+    }
 }
 
 function closeMenu(focus = false) {
@@ -165,30 +230,29 @@ function positionMenu() {
     const rect = trigger.getBoundingClientRect();
     const below = window.innerHeight - rect.bottom - 14;
     const above = rect.top - 14;
-    const up = below < 244 && above > below;
+    const up = below < 280 && above > below;
 
     menu.classList.toggle('above', up);
-    menu.style.maxHeight = Math.min(244, Math.max(88, up ? above : below)) + 'px';
+    menu.style.maxHeight = Math.min(280, Math.max(120, up ? above : below)) + 'px';
 }
 
-function openMenu() {
-    positionMenu();
-    menu.hidden = false;
-    trigger.setAttribute('aria-expanded', 'true');
-    const selected = menu.querySelector('[aria-selected="true"]');
-    if (selected) {
-        menu.scrollTop = Math.max(0, selected.offsetTop - menu.clientHeight / 2 + selected.offsetHeight / 2);
-        selected.focus({ preventScroll: true });
-    }
-}
+function renderOptions(filter = '') {
+    const query = filter.trim().toLowerCase();
+    const matched = catalog.apps.filter(app => {
+        if (!query) return true;
+        const info = details(app);
+        return info.label.toLowerCase().includes(query) || app.name.toLowerCase().includes(query);
+    });
 
-function populate() {
-    if (!catalog.apps.length) return;
-    if (!catalog.apps.some(a => a.id === picker.value)) {
-        picker.value = catalog.apps[0].id;
+    if (!matched.length) {
+        const empty = document.createElement('div');
+        empty.className = 'menuEmpty';
+        empty.textContent = 'No matching apps found';
+        appOptions.replaceChildren(empty);
+        return;
     }
 
-    menu.replaceChildren(...catalog.apps.map(app => {
+    appOptions.replaceChildren(...matched.map(app => {
         const opt = document.createElement('button');
         opt.type = 'button';
         opt.className = 'appOption';
@@ -196,17 +260,22 @@ function populate() {
         opt.dataset.id = app.id;
         opt.title = app.name;
         opt.setAttribute('aria-label', app.name);
+        opt.setAttribute('aria-selected', String(app.id === picker.value));
 
         const name = document.createElement('span');
         name.className = 'optionName';
         name.textContent = details(app).label;
+
+        const count = document.createElement('span');
+        count.className = 'optionCount';
+        count.textContent = `${app.reviews.length}`;
 
         const check = document.createElement('span');
         check.className = 'optionCheck';
         check.textContent = '✓';
         check.setAttribute('aria-hidden', 'true');
 
-        opt.append(iconFor(app), name, check);
+        opt.append(iconFor(app), name, count, check);
         opt.addEventListener('click', () => {
             const changed = picker.value !== app.id;
             picker.value = app.id;
@@ -215,9 +284,44 @@ function populate() {
         });
         return opt;
     }));
+}
 
+function openMenu() {
+    appSearch.value = '';
+    renderOptions('');
+    positionMenu();
+    menu.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+    const selected = appOptions.querySelector('[aria-selected="true"]');
+    if (selected) {
+        appOptions.scrollTop = Math.max(0, selected.offsetTop - appOptions.clientHeight / 2 + selected.offsetHeight / 2);
+    }
+    appSearch.focus({ preventScroll: true });
+}
+
+function populate() {
+    if (!catalog.apps.length) return;
+    if (!catalog.apps.some(a => a.id === picker.value)) {
+        picker.value = catalog.apps[0].id;
+    }
+    renderOptions('');
     activate();
 }
+
+appSearch.addEventListener('input', () => {
+    renderOptions(appSearch.value);
+});
+
+appSearch.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const first = appOptions.querySelector('.appOption');
+        first?.focus();
+    } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeMenu(true);
+    }
+});
 
 trigger.addEventListener('click', () => (menu.hidden ? openMenu() : closeMenu()));
 
@@ -236,8 +340,8 @@ pickerRoot.addEventListener('focusout', e => {
     if (!pickerRoot.contains(e.relatedTarget)) closeMenu();
 });
 
-menu.addEventListener('keydown', e => {
-    const options = [...menu.children];
+appOptions.addEventListener('keydown', e => {
+    const options = [...appOptions.querySelectorAll('.appOption')];
     let i = options.indexOf(document.activeElement);
 
     if (e.key === 'Escape') {
@@ -251,6 +355,10 @@ menu.addEventListener('keydown', e => {
     }
     if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
         e.preventDefault();
+        if (e.key === 'ArrowUp' && i <= 0) {
+            appSearch.focus();
+            return;
+        }
         i = e.key === 'Home'
             ? 0
             : e.key === 'End'
@@ -266,6 +374,16 @@ window.addEventListener('resize', () => {
     if (!menu.hidden) positionMenu();
 });
 
+langButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        if (lang === activeLang) return;
+        activeLang = lang;
+        langButtons.forEach(b => b.classList.toggle('active', b === btn));
+        activate();
+    });
+});
+
 fetch('./reviews.json')
     .then(r => {
         if (!r.ok) throw Error('JSON unavailable');
@@ -279,6 +397,7 @@ fetch('./reviews.json')
         }
     })
     .catch(() => {
+        subtitle.textContent = 'Could not load reviews';
         notify('Could not load reviews.json');
     });
 
@@ -296,28 +415,20 @@ function refill() {
 function resetIcon() {
     clearTimeout(iconTimer);
     copy.classList.remove('done');
-    copy.innerHTML = copySVG;
+    copy.querySelector('svg').outerHTML = copySVG;
+    copyLabel.textContent = 'Copy';
     copy.setAttribute('aria-label', 'Copy sample review');
 }
 
 generate.addEventListener('click', () => {
-    if (!data.length) return;
-    if (!deck.length) refill();
-    current = deck.pop();
-    states.set(picker.value, { deck, current });
-    review.textContent = current.review;
-    box.hidden = false;
-    box.classList.remove('reveal');
-    void box.offsetWidth;
-    box.classList.add('reveal');
-    resetIcon();
+    showNextReview(true);
 });
 
 function notify(message) {
     clearTimeout(toastTimer);
     toast.textContent = message;
     toast.classList.add('show');
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
 }
 
 async function clipboard(text) {
@@ -343,17 +454,45 @@ async function clipboard(text) {
     if (!ok) throw Error('Copy failed');
 }
 
-copy.addEventListener('click', async () => {
-    if (!current) return;
+async function copyCurrentReview(toastMsg = 'Review copied') {
+    if (!current) return false;
     try {
-        await clipboard('[Simulated review — testing only] ' + current.review);
+        await clipboard(current.review);
         resetIcon();
-        copy.innerHTML = checkSVG;
+        copy.querySelector('svg').outerHTML = checkSVG;
         copy.classList.add('done');
+        copyLabel.textContent = 'Copied';
         copy.setAttribute('aria-label', 'Copied');
-        notify('Review copied');
+        notify(toastMsg);
         iconTimer = setTimeout(resetIcon, 1600);
+        return true;
     } catch (e) {
         notify('Could not copy. Select the review text.');
+        return false;
+    }
+}
+
+copy.addEventListener('click', () => {
+    copyCurrentReview('Review copied');
+});
+
+directReview.addEventListener('click', () => {
+    if (current) {
+        copyCurrentReview('Copied! Opening Play Store…');
+    }
+});
+
+document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON' || tag === 'A') return;
+    if (!menu.hidden) return;
+
+    if (e.code === 'Space') {
+        e.preventDefault();
+        showNextReview(true);
+    } else if (e.key === 'c' || e.key === 'C') {
+        e.preventDefault();
+        copyCurrentReview('Review copied');
     }
 });

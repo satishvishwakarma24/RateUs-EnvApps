@@ -14,7 +14,7 @@ body {
 }
 
 main {
-    width: min(100%, 520px);
+    width: min(100%, 540px);
     background: #fff;
     border: 1px solid #e3e6eb;
     border-radius: 24px;
@@ -22,11 +22,42 @@ main {
     box-shadow: 0 12px 44px #18202c09;
 }
 
+.appHeader {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+#headerIcon .appIcon {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 13px;
+    font-size: 16px;
+}
+
+.headerText {
+    min-width: 0;
+    flex: 1;
+}
+
 h1 {
-    font-size: 32px;
-    letter-spacing: -1.4px;
+    font-size: 26px;
+    letter-spacing: -0.9px;
     line-height: 1.15;
-    margin: 0 0 24px;
+    margin: 0;
+}
+
+#appTitle {
+    overflow-wrap: anywhere;
+}
+
+.appSubtitle {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: #657184;
+    font-weight: 500;
 }
 
 button {
@@ -35,172 +66,16 @@ button {
     -webkit-tap-highlight-color: transparent;
 }
 
-button:focus-visible {
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
     outline: 3px solid #8cb8ff;
-    outline-offset: 3px;
-}
-
-#generate {
-    width: 100%;
-    background: #181e29;
-    color: #fff;
-    border: 0;
-    padding: 14px 18px;
-    border-radius: 12px;
-    font-weight: 650;
-    transition: transform .15s, background .15s;
-}
-
-#generate:active {
-    transform: scale(.98);
-}
-
-#generate:hover {
-    background: #30394a;
-}
-
-#reviewBox {
-    margin-top: 20px;
-    border: 1px solid #e1e5eb;
-    background: #f8f9fb;
-    border-radius: 15px;
-    padding: 14px 16px 18px;
-}
-
-#reviewBox[hidden] {
-    display: none;
-}
-
-#reviewBox.reveal {
-    animation: appear .25s ease-out;
-}
-
-.top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 9px;
-}
-
-.sample {
-    font-size: 11px;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: #657184;
-    font-weight: 650;
-}
-
-#copy {
-    border: 0;
-    background: transparent;
-    color: #566171;
-    border-radius: 7px;
-    width: 36px;
-    height: 36px;
-    display: grid;
-    place-items: center;
-    transition: background .18s, transform .18s, color .18s;
-}
-
-#copy:hover {
-    background: #e9edf2;
-}
-
-#copy:active {
-    transform: scale(.86);
-}
-
-#copy.done {
-    color: #16834e;
-    background: #e5f5eb;
-    animation: pop .25s ease-out;
-}
-
-#copy svg {
-    width: 19px;
-    height: 19px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-#review {
-    margin: 0;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    font-size: 15.5px;
-}
-
-#toast {
-    position: fixed;
-    bottom: max(22px, env(safe-area-inset-bottom));
-    left: 50%;
-    transform: translate(-50%, 12px);
-    opacity: 0;
-    pointer-events: none;
-    background: #202733;
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 14px;
-    transition: opacity .2s, transform .2s;
-    white-space: nowrap;
-    box-shadow: 0 4px 18px #0002;
-}
-
-#toast.show {
-    opacity: 1;
-    transform: translate(-50%, 0);
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(6px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes pop {
-    50% {
-        transform: scale(1.13);
-    }
-}
-
-@media (max-width: 420px) {
-    body {
-        padding: 16px;
-    }
-
-    main {
-        padding: 22px;
-    }
-
-    h1 {
-        font-size: 30px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-    }
+    outline-offset: 2px;
 }
 
 #appPicker {
     position: relative;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     z-index: 3;
 }
 
@@ -212,16 +87,18 @@ button:focus-visible {
     gap: 10px;
     border: 1px solid #dce1e8;
     background: #fff;
-    border-radius: 11px;
-    padding: 6px 11px;
+    border-radius: 12px;
+    padding: 6px 12px;
     text-align: left;
     color: #161b23;
     font-size: 14px;
     font-weight: 600;
+    transition: background .15s, border-color .15s;
 }
 
 #appTrigger:hover {
     background: #f8f9fb;
+    border-color: #cbd2dd;
 }
 
 #selectedName {
@@ -277,17 +154,14 @@ button:focus-visible {
     top: calc(100% + 6px);
     left: 0;
     right: 0;
-    max-height: 244px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    touch-action: pan-y;
-    background: white;
+    display: flex;
+    flex-direction: column;
+    max-height: 280px;
+    background: #fff;
     border: 1px solid #e1e5eb;
-    border-radius: 12px;
-    padding: 4px;
-    box-shadow: 0 10px 32px #18202c24;
-    scrollbar-width: thin;
-    scrollbar-color: #c4cad5 transparent;
+    border-radius: 13px;
+    padding: 6px;
+    box-shadow: 0 12px 36px #18202c24;
 }
 
 #appMenu.above {
@@ -297,6 +171,44 @@ button:focus-visible {
 
 #appMenu[hidden] {
     display: none;
+}
+
+.menuSearchWrap {
+    padding: 2px 2px 6px;
+    border-bottom: 1px solid #eef1f5;
+    margin-bottom: 4px;
+    flex: none;
+}
+
+#appSearch {
+    width: 100%;
+    height: 36px;
+    border: 1px solid #dce1e8;
+    border-radius: 8px;
+    padding: 0 10px;
+    font: inherit;
+    font-size: 13.5px;
+    color: #161b23;
+    background: #f8f9fb;
+}
+
+#appSearch::placeholder {
+    color: #828d9e;
+}
+
+#appOptions {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    scrollbar-width: thin;
+    scrollbar-color: #c4cad5 transparent;
+}
+
+.menuEmpty {
+    padding: 16px 10px;
+    text-align: center;
+    font-size: 13px;
+    color: #657184;
 }
 
 .appOption {
@@ -339,6 +251,13 @@ button:focus-visible {
     white-space: nowrap;
 }
 
+.optionCount {
+    font-size: 11.5px;
+    color: #657184;
+    font-weight: 500;
+    flex: none;
+}
+
 .optionCheck {
     font-size: 15px;
     color: #395c94;
@@ -352,15 +271,11 @@ button:focus-visible {
     visibility: visible;
 }
 
-#appTitle {
-    overflow-wrap: anywhere;
-}
-
 #appLinkBar {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: -6px 0 16px;
+    margin-bottom: 16px;
     padding: 9px 12px;
     background: #f8f9fb;
     border: 1px solid #e1e5eb;
@@ -392,6 +307,206 @@ button:focus-visible {
     text-decoration: underline;
 }
 
+.controlsRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.segmented {
+    display: inline-flex;
+    background: #f1f3f7;
+    padding: 3px;
+    border-radius: 10px;
+    gap: 2px;
+}
+
+.segBtn {
+    border: 0;
+    background: transparent;
+    color: #566171;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 11px;
+    border-radius: 8px;
+    transition: background .15s, color .15s, box-shadow .15s;
+}
+
+.segBtn:hover {
+    color: #161b23;
+}
+
+.segBtn.active {
+    background: #fff;
+    color: #161b23;
+    box-shadow: 0 1px 4px #18202c14;
+}
+
+#generate {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #181e29;
+    color: #fff;
+    border: 0;
+    padding: 10px 16px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 650;
+    transition: transform .15s, background .15s;
+    flex: none;
+}
+
+#generate svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#generate:active {
+    transform: scale(.97);
+}
+
+#generate:hover {
+    background: #30394a;
+}
+
+#reviewBox {
+    margin-top: 16px;
+    border: 1px solid #e1e5eb;
+    background: #f8f9fb;
+    border-radius: 16px;
+    padding: 14px 16px 14px;
+}
+
+#reviewBox[hidden] {
+    display: none;
+}
+
+#reviewBox.reveal {
+    animation: appear .25s ease-out;
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.metaTags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+}
+
+.stars {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #d97706;
+    font-weight: 700;
+}
+
+.pill {
+    font-size: 11px;
+    font-weight: 650;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e9edf5;
+    color: #445063;
+}
+
+.pill.topic {
+    background: #eef4ff;
+    color: #2c528c;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pill.topic:empty {
+    display: none;
+}
+
+#copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid #dce1e8;
+    background: #fff;
+    color: #3e4756;
+    border-radius: 8px;
+    height: 32px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    flex: none;
+    transition: background .18s, transform .18s, color .18s, border-color .18s;
+}
+
+#copy:hover {
+    background: #eef1f6;
+}
+
+#copy:active {
+    transform: scale(.94);
+}
+
+#copy.done {
+    color: #16834e;
+    border-color: #b7e4ca;
+    background: #e5f5eb;
+    animation: pop .25s ease-out;
+}
+
+#copy svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#review {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 15.5px;
+    color: #161b23;
+}
+
+.reviewFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #e6e9ef;
+    font-size: 12px;
+    color: #657184;
+}
+
+.progressText {
+    font-weight: 600;
+}
+
+.shortcutHint {
+    color: #828d9e;
+}
+
 #bottomActions {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -411,18 +526,13 @@ button:focus-visible {
     padding: 12px 14px;
     border-radius: 12px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 650;
     text-decoration: none;
     transition: transform .15s, background .15s, border-color .15s;
 }
 
 .actionBtn:active {
     transform: scale(.98);
-}
-
-.actionBtn:focus-visible {
-    outline: 3px solid #8cb8ff;
-    outline-offset: 3px;
 }
 
 .actionBtn svg {
@@ -456,8 +566,83 @@ button:focus-visible {
     background: #126c40;
 }
 
-@media (max-width: 420px) {
+#toast {
+    position: fixed;
+    bottom: max(22px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translate(-50%, 12px);
+    opacity: 0;
+    pointer-events: none;
+    background: #202733;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    transition: opacity .2s, transform .2s;
+    white-space: nowrap;
+    box-shadow: 0 4px 18px #0002;
+}
+
+#toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pop {
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .controlsRow {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .segmented {
+        justify-content: space-between;
+    }
+
+    .segBtn {
+        flex: 1;
+        text-align: center;
+    }
+
+    .shortcutHint {
+        display: none;
+    }
+
     #bottomActions {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
     }
 }

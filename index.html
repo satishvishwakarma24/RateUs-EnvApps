@@ -10,7 +10,14 @@
 
 <body>
     <main>
-        <h1 id="appTitle">CleanScroll</h1>
+        <header class="appHeader">
+            <div id="headerIcon"></div>
+            <div class="headerText">
+                <h1 id="appTitle">CleanScroll</h1>
+                <p id="appSubtitle" class="appSubtitle">Loading apps…</p>
+            </div>
+        </header>
+
         <div id="appPicker">
             <button id="appTrigger" type="button" aria-label="Select app" aria-haspopup="listbox" aria-expanded="false"
                 aria-controls="appMenu">
@@ -21,25 +28,59 @@
                     <path d="m6 9 6 6 6-6" />
                 </svg>
             </button>
-            <div id="appMenu" role="listbox" aria-label="Available apps" hidden></div>
+            <div id="appMenu" role="listbox" aria-label="Available apps" hidden>
+                <div class="menuSearchWrap">
+                    <input id="appSearch" type="search" placeholder="Search app..." aria-label="Search apps"
+                        autocomplete="off">
+                </div>
+                <div id="appOptions"></div>
+            </div>
         </div>
+
         <div id="appLinkBar" hidden>
             <span class="linkLabel">Play Store:</span>
             <a id="playStoreLink" href="#" target="_blank" rel="noopener noreferrer"></a>
         </div>
-        <button id="generate" type="button">Generate Review</button>
+
+        <div class="controlsRow">
+            <div id="langFilter" class="segmented" role="group" aria-label="Filter review language">
+                <button type="button" class="segBtn active" data-lang="all">All</button>
+                <button type="button" class="segBtn" data-lang="English">English</button>
+                <button type="button" class="segBtn" data-lang="Hinglish">Hinglish</button>
+            </div>
+            <button id="generate" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                    <path d="M3 3v5h5" />
+                    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                    <path d="M16 16h5v5" />
+                </svg>
+                <span>New Review</span>
+            </button>
+        </div>
+
         <section id="reviewBox" hidden aria-label="Generated demo review">
             <div class="top">
-                <span class="sample">Test sample · ★★★★★</span>
+                <div class="metaTags">
+                    <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+                    <span id="reviewLang" class="pill">English</span>
+                    <span id="reviewTopic" class="pill topic"></span>
+                </div>
                 <button id="copy" type="button" title="Copy sample review" aria-label="Copy sample review">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="8" y="8" width="12" height="12" rx="2" />
                         <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
                     </svg>
+                    <span class="copyLabel">Copy</span>
                 </button>
             </div>
             <p id="review" aria-live="polite"></p>
+            <div class="reviewFooter">
+                <span id="reviewProgress" class="progressText"></span>
+                <span class="shortcutHint">Tip: Space for next · C to copy</span>
+            </div>
         </section>
+
         <div id="bottomActions" hidden>
             <a id="downloadLink" class="actionBtn secondary" href="#" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -54,7 +95,7 @@
                     <polygon
                         points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                 </svg>
-                <span>Direct Review</span>
+                <span>Copy &amp; Review</span>
             </a>
         </div>
     </main>
