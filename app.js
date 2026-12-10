@@ -13,7 +13,6 @@ const checkSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4
 
 let catalog = { apps: [] };
 let data = [];
-let deck = [];
 let current = null;
 let activeLang = 'all';
 let toastTimer;
@@ -80,7 +79,6 @@ const appMeta = {
 
 const picker = { value: '' };
 const headerIcon = document.querySelector('#headerIcon');
-const title = document.querySelector('#appTitle');
 const subtitle = document.querySelector('#appSubtitle');
 const trigger = document.querySelector('#appTrigger');
 const menu = document.querySelector('#appMenu');
@@ -140,8 +138,7 @@ function renderCurrentReview(animate = true) {
     reviewLang.textContent = current.language || 'English';
     reviewTopic.textContent = current.topic || '';
 
-    const used = data.length - deck.length;
-    reviewProgress.textContent = `Review ${used} of ${data.length}`;
+    reviewProgress.textContent = 'Random pick';
 
     box.hidden = false;
     if (animate) {
@@ -158,9 +155,9 @@ function showNextReview(animate = true) {
         renderCurrentReview(false);
         return;
     }
-    if (!deck.length) refill();
-    current = deck.pop();
-    states.set(stateKey(picker.value), { deck, current });
+    const candidates = data.length > 1 ? data.filter(item => item !== current) : data;
+    current = candidates[Math.floor(Math.random() * candidates.length)];
+    states.set(stateKey(picker.value), { current });
     renderCurrentReview(animate);
 }
 
@@ -177,7 +174,6 @@ function activate() {
         bottomActions.hidden = true;
         generate.disabled = true;
         data = [];
-        deck = [];
         current = null;
         renderCurrentReview(false);
         return;
@@ -186,7 +182,6 @@ function activate() {
     picker.value = app.id;
 
     const info = details(app);
-    title.textContent = info.label;
     headerIcon.replaceChildren(iconFor(app));
     selectedName.textContent = info.label;
     selectedIcon.replaceChildren(iconFor(app));
@@ -217,10 +212,9 @@ function activate() {
 
     const key = stateKey(app.id);
     if (!states.has(key)) {
-        states.set(key, { deck: [], current: null });
+        states.set(key, { current: null });
     }
     const state = states.get(key);
-    deck = state.deck;
     current = state.current;
 
     if (!current && data.length) {
@@ -411,17 +405,6 @@ fetch('./reviews.json')
         subtitle.textContent = 'Could not load reviews';
         notify(error instanceof Error ? error.message : 'Could not load reviews.json');
     });
-
-function refill() {
-    deck = [...data];
-    for (let i = deck.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [deck[i], deck[j]] = [deck[j], deck[i]];
-    }
-    if (deck.length > 1 && current && deck[deck.length - 1].id === current.id) {
-        [deck[0], deck[deck.length - 1]] = [deck[deck.length - 1], deck[0]];
-    }
-}
 
 function resetIcon() {
     clearTimeout(iconTimer);
