@@ -252,11 +252,13 @@ a:focus-visible {
     white-space: nowrap;
 }
 
-.optionCount {
+.optionNumber {
     font-size: 11.5px;
     color: #657184;
     font-weight: 500;
     flex: none;
+    width: 18px;
+    text-align: center;
 }
 
 .optionCheck {
@@ -270,42 +272,6 @@ a:focus-visible {
 
 .appOption[aria-selected="true"] .optionCheck {
     visibility: visible;
-}
-
-#appLinkBar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 16px;
-    padding: 9px 12px;
-    background: #f8f9fb;
-    border: 1px solid #e1e5eb;
-    border-radius: 10px;
-    font-size: 13px;
-}
-
-#appLinkBar[hidden] {
-    display: none;
-}
-
-.linkLabel {
-    color: #657184;
-    font-weight: 600;
-    flex: none;
-}
-
-#playStoreLink {
-    color: #2557a7;
-    text-decoration: none;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    min-width: 0;
-    flex: 1;
-}
-
-#playStoreLink:hover {
-    text-decoration: underline;
 }
 
 .controlsRow {
@@ -360,14 +326,11 @@ a:focus-visible {
     flex: none;
 }
 
-#generate svg {
-    width: 15px;
-    height: 15px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+#generate img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex: none;
 }
 
 #generate:active {
@@ -376,6 +339,15 @@ a:focus-visible {
 
 #generate:hover {
     background: #30394a;
+}
+
+#generate:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+#generate:disabled:hover {
+    background: #181e29;
 }
 
 #reviewBox {
@@ -411,10 +383,15 @@ a:focus-visible {
 }
 
 .stars {
-    font-size: 12px;
-    letter-spacing: 1px;
-    color: #d97706;
-    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+}
+
+.stars img {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
 }
 
 .pill {
@@ -544,6 +521,13 @@ a:focus-visible {
     stroke-width: 1.9;
     stroke-linecap: round;
     stroke-linejoin: round;
+    flex: none;
+}
+
+.actionBtn img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
     flex: none;
 }
 

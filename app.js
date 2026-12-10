@@ -89,8 +89,6 @@ const appOptions = document.querySelector('#appOptions');
 const pickerRoot = document.querySelector('#appPicker');
 const selectedName = document.querySelector('#selectedName');
 const selectedIcon = document.querySelector('#selectedIcon');
-const appLinkBar = document.querySelector('#appLinkBar');
-const playStoreLink = document.querySelector('#playStoreLink');
 const bottomActions = document.querySelector('#bottomActions');
 const downloadLink = document.querySelector('#downloadLink');
 const directReview = document.querySelector('#directReview');
@@ -168,7 +166,24 @@ function showNextReview(animate = true) {
 
 function activate() {
     if (!catalog.apps.length) return;
-    const app = catalog.apps.find(a => a.id === picker.value) || catalog.apps[0];
+    const app = catalog.apps.find(a => a.id === picker.value);
+    if (!app) {
+        picker.value = '';
+        title.textContent = 'Select App';
+        headerIcon.replaceChildren();
+        selectedName.textContent = 'Select App';
+        selectedIcon.replaceChildren();
+        trigger.setAttribute('aria-label', 'Select app');
+        subtitle.textContent = `Choose an app to see reviews · ${catalog.apps.length} apps`;
+        bottomActions.hidden = true;
+        generate.disabled = true;
+        data = [];
+        deck = [];
+        current = null;
+        renderCurrentReview(false);
+        return;
+    }
+
     picker.value = app.id;
 
     const info = details(app);
@@ -189,18 +204,14 @@ function activate() {
         const reviewUrl = new URL(storeUrl);
         reviewUrl.searchParams.set('showAllReviews', 'true');
 
-        playStoreLink.href = storeUrl;
-        playStoreLink.textContent = storeUrl.replace(/^https?:\/\//, '');
-        playStoreLink.title = storeUrl;
         downloadLink.href = storeUrl;
         directReview.href = reviewUrl.toString();
 
-        appLinkBar.hidden = false;
         bottomActions.hidden = false;
     } else {
-        appLinkBar.hidden = true;
         bottomActions.hidden = true;
     }
+    generate.disabled = false;
 
     data = filteredReviews(app);
     subtitle.textContent = `${data.length} ${activeLang === 'all' ? '' : activeLang + ' '}reviews ready · ${catalog.apps.length} apps`;
@@ -266,16 +277,16 @@ function renderOptions(filter = '') {
         name.className = 'optionName';
         name.textContent = details(app).label;
 
-        const count = document.createElement('span');
-        count.className = 'optionCount';
-        count.textContent = `${app.reviews.length}`;
+        const number = document.createElement('span');
+        number.className = 'optionNumber';
+        number.textContent = `${catalog.apps.indexOf(app) + 1}`;
 
         const check = document.createElement('span');
         check.className = 'optionCheck';
         check.textContent = '✓';
         check.setAttribute('aria-hidden', 'true');
 
-        opt.append(iconFor(app), name, count, check);
+        opt.append(iconFor(app), name, number, check);
         opt.addEventListener('click', () => {
             const changed = picker.value !== app.id;
             picker.value = app.id;
@@ -301,9 +312,7 @@ function openMenu() {
 
 function populate() {
     if (!catalog.apps.length) return;
-    if (!catalog.apps.some(a => a.id === picker.value)) {
-        picker.value = catalog.apps[0].id;
-    }
+    picker.value = '';
     renderOptions('');
     activate();
 }
