@@ -3,39 +3,60 @@
 }
 
 body {
+    position: relative;
+    isolation: isolate;
     margin: 0;
     min-height: 100dvh;
     display: grid;
     place-items: center;
-    background: #f7f8fa;
-    color: #161b23;
+    background:
+        radial-gradient(ellipse at 12% 8%, #e8eaff 0, transparent 34%),
+        radial-gradient(ellipse at 90% 92%, #e5f4f2 0, transparent 32%),
+        #f6f7fb;
+    color: #182033;
     font: 16px/1.65 system-ui, -apple-system, sans-serif;
     padding: 24px;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    width: clamp(300px, 48vw, 560px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background: url("./icons/favicon.png") center / contain no-repeat;
+    opacity: .14;
+    pointer-events: none;
 }
 
 main {
     width: min(100%, 540px);
     min-width: 0;
-    background: #fff;
-    border: 1px solid #e3e6eb;
-    border-radius: 24px;
-    padding: 28px;
-    box-shadow: 0 12px 44px #18202c09;
+    background: rgb(255 255 255 / .9);
+    backdrop-filter: blur(6px);
+    border: 1px solid #e7e9f1;
+    border-radius: 26px;
+    padding: 30px;
+    box-shadow: 0 24px 70px #26305212, 0 3px 10px #26305208;
 }
 
 .appHeader {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 20px;
+    gap: 15px;
+    margin-bottom: 22px;
 }
 
 #headerIcon .appIcon {
-    width: 48px;
-    height: 48px;
-    flex: 0 0 48px;
-    border-radius: 13px;
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    border-radius: 16px;
     font-size: 16px;
+    box-shadow: 0 5px 14px #25304a1a;
 }
 
 .headerText {
@@ -43,9 +64,18 @@ main {
     flex: 1;
 }
 
+.eyebrow {
+    margin: 0 0 3px;
+    color: #6b63c8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.25px;
+    line-height: 1.4;
+}
+
 h1 {
-    font-size: 26px;
-    letter-spacing: -0.9px;
+    font-size: 27px;
+    letter-spacing: -1px;
     line-height: 1.15;
     margin: 0;
 }
@@ -55,10 +85,11 @@ h1 {
 }
 
 .appSubtitle {
-    margin: 3px 0 0;
+    margin: 5px 0 0;
     font-size: 13px;
-    color: #657184;
+    color: #727b8e;
     font-weight: 500;
+    line-height: 1.45;
 }
 
 .appSubtitle.loading::before {
@@ -67,8 +98,8 @@ h1 {
     width: 11px;
     height: 11px;
     margin-right: 7px;
-    border: 2px solid #dce1e8;
-    border-top-color: #395c94;
+    border: 2px solid #e3e2f5;
+    border-top-color: #7167d8;
     border-radius: 50%;
     vertical-align: -2px;
     animation: spin .75s linear infinite;
@@ -83,13 +114,13 @@ button {
 button:focus-visible,
 input:focus-visible,
 a:focus-visible {
-    outline: 3px solid #8cb8ff;
+    outline: 3px solid #aaa4ff;
     outline-offset: 2px;
 }
 
 #appPicker {
     position: relative;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
     z-index: 3;
 }
 
@@ -99,20 +130,22 @@ a:focus-visible {
     display: flex;
     align-items: center;
     gap: 10px;
-    border: 1px solid #dce1e8;
+    border: 1px solid #dfe3ed;
     background: #fff;
-    border-radius: 12px;
-    padding: 6px 12px;
+    border-radius: 13px;
+    padding: 6px 13px;
     text-align: left;
-    color: #161b23;
+    color: #20283a;
     font-size: 14px;
     font-weight: 600;
-    transition: background .15s, border-color .15s;
+    box-shadow: 0 2px 5px #25304a08;
+    transition: background .15s, border-color .15s, box-shadow .15s;
 }
 
 #appTrigger:hover {
-    background: #f8f9fb;
-    border-color: #cbd2dd;
+    background: #fbfbff;
+    border-color: #bcb7e9;
+    box-shadow: 0 0 0 3px #7167d80d;
 }
 
 #selectedName {
@@ -126,7 +159,7 @@ a:focus-visible {
 .chevron {
     width: 16px;
     height: 16px;
-    color: #6b7280;
+    color: #777f91;
     flex: none;
     transition: transform .18s;
 }
@@ -143,8 +176,8 @@ a:focus-visible {
     place-items: center;
     position: relative;
     border-radius: 8px;
-    background: #e9edf5;
-    color: #526078;
+    background: linear-gradient(145deg, #eeedff, #e6f3f1);
+    color: #625ca9;
     font-size: 11px;
     font-weight: 750;
     overflow: hidden;
@@ -172,10 +205,11 @@ a:focus-visible {
     flex-direction: column;
     max-height: 280px;
     background: #fff;
-    border: 1px solid #e1e5eb;
-    border-radius: 13px;
+    border: 1px solid #e4e6ef;
+    border-radius: 15px;
     padding: 6px;
-    box-shadow: 0 12px 36px #18202c24;
+    box-shadow: 0 16px 42px #20294324;
+    contain: layout style;
 }
 
 #appMenu.above {
@@ -189,7 +223,7 @@ a:focus-visible {
 
 .menuSearchWrap {
     padding: 2px 2px 6px;
-    border-bottom: 1px solid #eef1f5;
+    border-bottom: 1px solid #eff0f5;
     margin-bottom: 4px;
     flex: none;
 }
@@ -197,13 +231,13 @@ a:focus-visible {
 #appSearch {
     width: 100%;
     height: 36px;
-    border: 1px solid #dce1e8;
-    border-radius: 8px;
+    border: 1px solid #e0e3ed;
+    border-radius: 9px;
     padding: 0 10px;
     font: inherit;
     font-size: 13.5px;
-    color: #161b23;
-    background: #f8f9fb;
+    color: #20283a;
+    background: #f8f9fc;
 }
 
 #appSearch::placeholder {
@@ -222,7 +256,11 @@ a:focus-visible {
     padding: 16px 10px;
     text-align: center;
     font-size: 13px;
-    color: #657184;
+    color: #727b8e;
+}
+
+.menuEmpty[hidden] {
+    display: none;
 }
 
 .appOption {
@@ -236,18 +274,22 @@ a:focus-visible {
     background: transparent;
     border-radius: 8px;
     text-align: left;
-    color: #161b23;
+    color: #20283a;
     font-size: 14px;
     line-height: 1.2;
 }
 
+.appOption[hidden] {
+    display: none;
+}
+
 .appOption:hover,
 .appOption:focus-visible {
-    background: #f0f3f8;
+    background: #f4f3ff;
 }
 
 .appOption[aria-selected="true"] {
-    background: #edf2fa;
+    background: #f0efff;
     font-weight: 650;
 }
 
@@ -267,7 +309,7 @@ a:focus-visible {
 
 .optionNumber {
     font-size: 11.5px;
-    color: #657184;
+    color: #727b8e;
     font-weight: 500;
     flex: none;
     width: 18px;
@@ -276,7 +318,7 @@ a:focus-visible {
 
 .optionCheck {
     font-size: 15px;
-    color: #395c94;
+    color: #645ac6;
     width: 18px;
     text-align: center;
     flex: none;
@@ -296,16 +338,16 @@ a:focus-visible {
 
 .segmented {
     display: inline-flex;
-    background: #f1f3f7;
+    background: #f1f2f7;
     padding: 3px;
-    border-radius: 10px;
+    border-radius: 11px;
     gap: 2px;
 }
 
 .segBtn {
     border: 0;
     background: transparent;
-    color: #566171;
+    color: #687184;
     font-size: 13px;
     font-weight: 600;
     padding: 7px 11px;
@@ -314,13 +356,13 @@ a:focus-visible {
 }
 
 .segBtn:hover {
-    color: #161b23;
+    color: #20283a;
 }
 
 .segBtn.active {
     background: #fff;
-    color: #161b23;
-    box-shadow: 0 1px 4px #18202c14;
+    color: #5148b0;
+    box-shadow: 0 1px 5px #25304a1c;
 }
 
 #generate {
@@ -328,14 +370,15 @@ a:focus-visible {
     align-items: center;
     justify-content: center;
     gap: 7px;
-    background: #181e29;
+    background: linear-gradient(135deg, #7067d7, #5148b5);
     color: #fff;
     border: 0;
     padding: 10px 16px;
-    border-radius: 11px;
+    border-radius: 12px;
     font-size: 14px;
     font-weight: 650;
-    transition: transform .15s, background .15s;
+    box-shadow: 0 5px 12px #6259c52e;
+    transition: transform .15s, background .15s, box-shadow .15s;
     flex: none;
 }
 
@@ -351,32 +394,29 @@ a:focus-visible {
 }
 
 #generate:hover {
-    background: #30394a;
+    background: linear-gradient(135deg, #6259c8, #443ba6);
+    box-shadow: 0 7px 16px #6259c53d;
 }
 
-#generate:disabled {
-    opacity: .55;
-    cursor: not-allowed;
-}
-
+#generate:disabled,
 #generate:disabled:hover {
-    background: #181e29;
+    background: #9296a2;
+    box-shadow: none;
+    opacity: 1;
+    cursor: not-allowed;
 }
 
 #reviewBox {
     margin-top: 16px;
-    border: 1px solid #e1e5eb;
-    background: #f8f9fb;
-    border-radius: 16px;
-    padding: 14px 16px 14px;
+    border: 1px solid #e5e5f1;
+    background: linear-gradient(145deg, #fbfaff, #f8f9fc);
+    border-radius: 17px;
+    padding: 16px 17px 14px;
+    contain: layout style;
 }
 
 #reviewBox[hidden] {
     display: none;
-}
-
-#reviewBox.reveal {
-    animation: appear .25s ease-out;
 }
 
 .top {
@@ -412,13 +452,13 @@ a:focus-visible {
     font-weight: 650;
     padding: 2px 8px;
     border-radius: 999px;
-    background: #e9edf5;
-    color: #445063;
+    background: #eeeff5;
+    color: #555f73;
 }
 
 .pill.topic {
-    background: #eef4ff;
-    color: #2c528c;
+    background: #efedff;
+    color: #554ab5;
     max-width: 180px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -433,9 +473,9 @@ a:focus-visible {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    border: 1px solid #dce1e8;
+    border: 1px solid #e0e2eb;
     background: #fff;
-    color: #3e4756;
+    color: #4b5364;
     border-radius: 8px;
     height: 32px;
     padding: 0 10px;
@@ -446,11 +486,21 @@ a:focus-visible {
 }
 
 #copy:hover {
-    background: #eef1f6;
+    background: #f0efff;
+    border-color: #d3cff6;
 }
 
 #copy:active {
     transform: scale(.94);
+}
+
+#copy .iconCheck,
+#copy.done .iconCopy {
+    display: none;
+}
+
+#copy.done .iconCheck {
+    display: block;
 }
 
 #copy.done {
@@ -475,7 +525,8 @@ a:focus-visible {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     font-size: 15.5px;
-    color: #161b23;
+    color: #252d3e;
+    line-height: 1.7;
 }
 
 .reviewFooter {
@@ -485,9 +536,9 @@ a:focus-visible {
     gap: 10px;
     margin-top: 12px;
     padding-top: 10px;
-    border-top: 1px solid #e6e9ef;
+    border-top: 1px solid #e8e8f0;
     font-size: 12px;
-    color: #657184;
+    color: #727b8e;
 }
 
 .progressText {
@@ -495,7 +546,7 @@ a:focus-visible {
 }
 
 .shortcutHint {
-    color: #828d9e;
+    color: #8a91a0;
 }
 
 #bottomActions {
@@ -545,23 +596,25 @@ a:focus-visible {
 }
 
 .actionBtn.secondary {
-    background: #f8f9fb;
-    color: #161b23;
-    border: 1px solid #dce1e8;
+    background: #f8f8fc;
+    color: #31394b;
+    border: 1px solid #e0e3ed;
 }
 
 .actionBtn.secondary:hover {
-    background: #eef1f6;
+    background: #f0efff;
+    border-color: #d3cff6;
 }
 
 .actionBtn.primary {
-    background: #16834e;
+    background: linear-gradient(135deg, #20a36a, #16834e);
     color: #fff;
     border: 1px solid transparent;
+    box-shadow: 0 5px 12px #16834e20;
 }
 
 .actionBtn.primary:hover {
-    background: #126c40;
+    background: linear-gradient(135deg, #198d5b, #126c40);
 }
 
 #toast {
@@ -571,7 +624,7 @@ a:focus-visible {
     transform: translate(-50%, 12px);
     opacity: 0;
     pointer-events: none;
-    background: #202733;
+    background: #22283a;
     color: #fff;
     padding: 10px 18px;
     border-radius: 999px;
@@ -579,23 +632,12 @@ a:focus-visible {
     transition: opacity .2s, transform .2s;
     white-space: nowrap;
     box-shadow: 0 4px 18px #0002;
+    contain: layout style;
 }
 
 #toast.show {
     opacity: 1;
     transform: translate(-50%, 0);
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(6px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 @keyframes spin {
@@ -616,7 +658,8 @@ a:focus-visible {
     }
 
     main {
-        padding: 20px;
+        padding: 22px 18px;
+        border-radius: 22px;
     }
 
     .controlsRow {
@@ -642,268 +685,6 @@ a:focus-visible {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-}
-
-body {
-    position: relative;
-    isolation: isolate;
-    background:
-        radial-gradient(ellipse at 12% 8%, #e8eaff 0, transparent 34%),
-        radial-gradient(ellipse at 90% 92%, #e5f4f2 0, transparent 32%),
-        #f6f7fb;
-    color: #182033;
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    z-index: -1;
-    top: 50%;
-    left: 50%;
-    width: clamp(300px, 48vw, 560px);
-    aspect-ratio: 1;
-    transform: translate(-50%, -50%);
-    background: url("./icons/favicon.png") center / contain no-repeat;
-    opacity: .14;
-    pointer-events: none;
-}
-
-main {
-    border-color: #e7e9f1;
-    border-radius: 26px;
-    padding: 30px;
-    background: rgb(255 255 255 / .9);
-    backdrop-filter: blur(6px);
-    box-shadow: 0 24px 70px #26305212, 0 3px 10px #26305208;
-}
-
-.appHeader {
-    gap: 15px;
-    margin-bottom: 22px;
-}
-
-#headerIcon .appIcon {
-    width: 52px;
-    height: 52px;
-    flex-basis: 52px;
-    border-radius: 16px;
-    box-shadow: 0 5px 14px #25304a1a;
-}
-
-.eyebrow {
-    margin: 0 0 3px;
-    color: #6b63c8;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.25px;
-    line-height: 1.4;
-}
-
-h1 {
-    font-size: 27px;
-    letter-spacing: -1px;
-}
-
-.appSubtitle {
-    margin-top: 5px;
-    color: #727b8e;
-    line-height: 1.45;
-}
-
-.appSubtitle.loading::before {
-    border-color: #e3e2f5;
-    border-top-color: #7167d8;
-}
-
-button:focus-visible,
-input:focus-visible,
-a:focus-visible {
-    outline-color: #aaa4ff;
-}
-
-#appPicker {
-    margin-bottom: 14px;
-}
-
-#appTrigger {
-    border-color: #dfe3ed;
-    border-radius: 13px;
-    padding-inline: 13px;
-    color: #20283a;
-    box-shadow: 0 2px 5px #25304a08;
-    transition: background .15s, border-color .15s, box-shadow .15s;
-}
-
-#appTrigger:hover {
-    background: #fbfbff;
-    border-color: #bcb7e9;
-    box-shadow: 0 0 0 3px #7167d80d;
-}
-
-.chevron {
-    color: #777f91;
-}
-
-.appIcon {
-    background: linear-gradient(145deg, #eeedff, #e6f3f1);
-    color: #625ca9;
-}
-
-#appMenu {
-    border-color: #e4e6ef;
-    border-radius: 15px;
-    box-shadow: 0 16px 42px #20294324;
-}
-
-.menuSearchWrap {
-    border-bottom-color: #eff0f5;
-}
-
-#appSearch {
-    border-color: #e0e3ed;
-    border-radius: 9px;
-    color: #20283a;
-    background: #f8f9fc;
-}
-
-.menuEmpty,
-.optionNumber {
-    color: #727b8e;
-}
-
-.appOption {
-    color: #20283a;
-}
-
-.appOption:hover,
-.appOption:focus-visible {
-    background: #f4f3ff;
-}
-
-.appOption[aria-selected="true"] {
-    background: #f0efff;
-}
-
-.optionCheck {
-    color: #645ac6;
-}
-
-.segmented {
-    background: #f1f2f7;
-    border-radius: 11px;
-}
-
-.segBtn {
-    color: #687184;
-}
-
-.segBtn:hover {
-    color: #20283a;
-}
-
-.segBtn.active {
-    color: #5148b0;
-    box-shadow: 0 1px 5px #25304a1c;
-}
-
-#generate {
-    background: linear-gradient(135deg, #7067d7, #5148b5);
-    border-radius: 12px;
-    box-shadow: 0 5px 12px #6259c52e;
-    transition: transform .15s, background .15s, box-shadow .15s;
-}
-
-#generate:hover {
-    background: linear-gradient(135deg, #6259c8, #443ba6);
-    box-shadow: 0 7px 16px #6259c53d;
-}
-
-#generate:disabled,
-#generate:disabled:hover {
-    background: #9296a2;
-    box-shadow: none;
-    opacity: 1;
-}
-
-#reviewBox {
-    border-color: #e5e5f1;
-    border-radius: 17px;
-    padding: 16px 17px 14px;
-    background: linear-gradient(145deg, #fbfaff, #f8f9fc);
-}
-
-.pill {
-    background: #eeeff5;
-    color: #555f73;
-}
-
-.pill.topic {
-    background: #efedff;
-    color: #554ab5;
-}
-
-#copy {
-    border-color: #e0e2eb;
-    color: #4b5364;
-}
-
-#copy:hover {
-    background: #f0efff;
-    border-color: #d3cff6;
-}
-
-#review {
-    color: #252d3e;
-    line-height: 1.7;
-}
-
-.reviewFooter {
-    border-top-color: #e8e8f0;
-    color: #727b8e;
-}
-
-.shortcutHint {
-    color: #8a91a0;
-}
-
-.actionBtn.secondary {
-    background: #f8f8fc;
-    color: #31394b;
-    border-color: #e0e3ed;
-}
-
-.actionBtn.secondary:hover {
-    background: #f0efff;
-    border-color: #d3cff6;
-}
-
-.actionBtn.primary {
-    background: linear-gradient(135deg, #20a36a, #16834e);
-    box-shadow: 0 5px 12px #16834e20;
-}
-
-.actionBtn.primary:hover {
-    background: linear-gradient(135deg, #198d5b, #126c40);
-}
-
-#toast {
-    background: #22283a;
-}
-
-@media (max-width: 480px) {
-    main {
-        padding: 22px 18px;
-        border-radius: 22px;
-    }
-}
-
 @media (max-width: 360px) {
     .appHeader {
         gap: 11px;
@@ -922,5 +703,14 @@ a:focus-visible {
     #generate {
         padding-inline: 12px;
         font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
     }
 }

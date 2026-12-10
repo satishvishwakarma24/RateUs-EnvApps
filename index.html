@@ -6,9 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>EnvApps Review Generator</title>
     <link rel="icon" type="image/png" href="./icons/favicon.png">
+    <link rel="preconnect" href="https://play-lh.googleusercontent.com" crossorigin>
+    <link rel="preload" href="./reviews.json" as="fetch" crossorigin="anonymous" fetchpriority="high">
     <link rel="stylesheet" href="style.css">
 </head>
-<!-- dummy comment -->
+
 <body>
     <main>
         <header class="appHeader">
@@ -46,7 +48,7 @@
                 <button type="button" class="segBtn" data-lang="Hinglish">Hinglish</button>
             </div>
             <button id="generate" type="button" disabled>
-                <img src="./icons/feedback.png" alt="" aria-hidden="true">
+                <img src="./icons/feedback.png" alt="" width="20" height="20" decoding="async" aria-hidden="true">
                 <span>Random Review</span>
             </button>
         </div>
@@ -55,19 +57,22 @@
             <div class="top">
                 <div class="metaTags">
                     <span class="stars" role="img" aria-label="5 out of 5 stars">
-                        <img src="./icons/star.png" alt="" aria-hidden="true">
-                        <img src="./icons/star.png" alt="" aria-hidden="true">
-                        <img src="./icons/star.png" alt="" aria-hidden="true">
-                        <img src="./icons/star.png" alt="" aria-hidden="true">
-                        <img src="./icons/star.png" alt="" aria-hidden="true">
+                        <img src="./icons/star.png" alt="" width="14" height="14" decoding="async" aria-hidden="true">
+                        <img src="./icons/star.png" alt="" width="14" height="14" decoding="async" aria-hidden="true">
+                        <img src="./icons/star.png" alt="" width="14" height="14" decoding="async" aria-hidden="true">
+                        <img src="./icons/star.png" alt="" width="14" height="14" decoding="async" aria-hidden="true">
+                        <img src="./icons/star.png" alt="" width="14" height="14" decoding="async" aria-hidden="true">
                     </span>
                     <span id="reviewLang" class="pill">English</span>
                     <span id="reviewTopic" class="pill topic"></span>
                 </div>
                 <button id="copy" type="button" title="Copy sample review" aria-label="Copy sample review">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <svg class="iconCopy" viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="8" y="8" width="12" height="12" rx="2" />
                         <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+                    </svg>
+                    <svg class="iconCheck" viewBox="0 0 24 24" hidden aria-hidden="true">
+                        <path d="m5 12 4 4L19 6" />
                     </svg>
                     <span class="copyLabel">Copy</span>
                 </button>
@@ -89,7 +94,7 @@
                 <span>Play Store Link</span>
             </a>
             <a id="directReview" class="actionBtn primary" href="#" target="_blank" rel="noopener noreferrer">
-                <img src="./icons/star%20(1).png" alt="" aria-hidden="true">
+                <img src="./icons/star%20(1).png" alt="" width="17" height="17" decoding="async" aria-hidden="true">
                 <span>Direct Review</span>
             </a>
         </div>
