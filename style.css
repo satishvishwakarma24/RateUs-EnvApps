@@ -15,6 +15,7 @@ body {
 
 main {
     width: min(100%, 540px);
+    min-width: 0;
     background: #fff;
     border: 1px solid #e3e6eb;
     border-radius: 24px;
